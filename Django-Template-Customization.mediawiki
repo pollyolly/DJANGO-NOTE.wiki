@@ -22,7 +22,7 @@ djangoblog/templates/main.html
 <body>
         {% include 'navbar.html' %}
         {% block content %}
-                <!-- Automatically Add the Contents here -->
+                Automatically Add the Contents here
         {% endblock %}
 </main>
         {% include 'footer.html' %}
