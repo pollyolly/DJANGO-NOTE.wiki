@@ -31,9 +31,8 @@ INSTALLED_APPS = [
 ]
 </pre>
 ===Ordering Admin Model Navigation===
-<pre>
 model.py
-
+<pre>
 class Category(models.Model):
     class Meta:
         verbose_name = ' New Name' #Adding a space to the left to reorder
