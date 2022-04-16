@@ -95,9 +95,8 @@ $mkdir staticflies
 $python manage.py collectstatic
 </pre>
 === Access Media Files ===
-setting.py
+djangoblog/settings.py
 <pre>
-settings.py
 MEDIA_URL = '/uploaded_files/'
 MEDIA_ROOT = os.path.join(BASE_DIR, "")
 
@@ -113,13 +112,10 @@ TEMPLATES = [
 </pre>
 Templating
 <pre>
-templating
 <img width="100%" height="225" src="{{ MEDIA_URL }}{{post.thumbnail }}">
 </pre>
-urls.py
+djangoblog/djangoblog/urls.py
 <pre>
-main application urls.py
-
 from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
