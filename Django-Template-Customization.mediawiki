@@ -1,0 +1,40 @@
+=== Structure Template Django ===
+Main Folder
+<pre>
+djangoblog/templates/main.html
+djangoblog/templates/navbar.html
+djangoblog/templates/footer.html
+</pre>
+App Folder
+<pre>
+djangoblog/blogpost/templates/blogpost.html
+</pre>
+=== Load Static Files in Template ===
+main.html
+<pre>
+<html>
+{% load static %}
+     <link href="{% static 'bootstrap.min.css' %}" rel="stylesheet">
+<body>
+     <script src="{% static 'bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
+</pre>
+setting.py
+<pre>
+INSTALLED_APPS = [
+    'django.contrib.staticfiles'
+]
+STATIC_URL = '/staticflies/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'staticfiles/bootstrap_album') #register manually created directory for static files
+                                                          #this will automatically map the directory listed here
+]
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles") #Where to collect/copy the static files "$python manage.py collectstatic"
+</pre>
+Create staticfiles folder
+<pre>
+$cd djangoblog
+$mkdir staticflies
+$python manage.py collectstatic
+</pre>
