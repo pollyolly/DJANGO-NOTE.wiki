@@ -1,7 +1,6 @@
 ===Renaming Admin Model Navigations===
-<pre>
 model.py
-
+<pre>
 class Category(models.Model):
     class Meta:
         verbose_name = 'New Name'
