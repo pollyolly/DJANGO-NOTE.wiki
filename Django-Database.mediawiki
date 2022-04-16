@@ -16,7 +16,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'djangoblog',
         'USER': 'django',
-        'PASSWORD': 'Iamdjangouser23',
+        'PASSWORD': 'password',
         'HOST': 'localhost',
         'PORT': '3306'
     }
