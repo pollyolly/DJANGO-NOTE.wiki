@@ -1,0 +1,23 @@
+=== MYSQL Driver ===
+Install pymysql
+<pre>
+$pip install pymysql
+</pre>
+djangoblog/djangoblog/__init__.py
+<pre>
+import pymysql
+pymysql.install_as_MySQLdb()
+</pre>
+settings.py
+<pre>
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'djangoblog',
+        'USER': 'django',
+        'PASSWORD': 'Iamdjangouser23',
+        'HOST': 'localhost',
+        'PORT': '3306'
+    }
+}
+</pre>
