@@ -3,7 +3,7 @@ Install pymysql
 <pre>
 $pip install pymysql
 </pre>
-Main Application
+=== Main Application ===
 <pre>
 djangoblog/djangoblog/__init__.py
 
