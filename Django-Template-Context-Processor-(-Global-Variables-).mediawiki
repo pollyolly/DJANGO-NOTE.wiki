@@ -1,0 +1,28 @@
+=== Context Processor ===
+djangoblog/settings.py
+```
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [
+            BASE_DIR / 'templates' #main templates directory
+        ],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'setting.context_processors.site_setting' #setting app context processor
+            ],
+        },
+    },
+]
+```
+djangoblog/setting/context_processors.py
+```
+from .models import Setting, SocialMedia
+
+def site_setting(request):
+    setting = Setting.objects.all().first()
+    socmed = SocialMedia.objects.all()
+    context = { 'sitesetting':setting, 'socmed': socmed, 'user_auth':request.user.is_authenticated}
+    return context
+```
