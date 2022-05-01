@@ -1,3 +1,24 @@
+=== Form Field Text and Date ===
+```
+class Comment(models.Model):
+    name = models.CharField(max_length=100)
+    comment = models.TextField(null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True) #Update date everytime created/updated
+    created = models.DateTimeField(auto_now_add=True) #One time add date
+```
+=== Form Field Upload File ===
+```
+class Post(models.Model):
+    thumbnail = models.ImageField(null=True, blank=True, upload_to="uploaded_files/")
+```
+=== Form Field Default List Value and Display Value ===
+```
+class Post(models.Model):
+    STATUSES = [('Published','Published'),
+                ('Pending','Pending'),
+                ('Draft','Draft')]
+    status = models.CharField(max_length=50,choices=STATUSES,default='Draft')
+```
 === Renaming Model ===
 ```
 class Category(models.Model):
