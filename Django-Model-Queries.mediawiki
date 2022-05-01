@@ -1,3 +1,20 @@
+=== More Query Tutorials ===
+```
+https://docs.djangoproject.com/en/4.0/topics/db/queries/
+```
+=== Filtering ===
+Limit 5
+```
+Entry.objects.all()[:5]
+```
+Offset 5 Limit 5
+```
+Entry.objects.all()[5:10]
+```
+Single Object
+```
+Entry.objects.order_by('headline')[0]
+```
 === Filter Order By===
 Decending (-)
 ```
