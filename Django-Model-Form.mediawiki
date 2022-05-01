@@ -1,0 +1,22 @@
+=== Renaming Model ===
+```
+class Category(models.Model):
+    class Meta:
+        verbose_name = 'Category' #renaming category in django admin
+        verbose_name_plural = 'Categories'
+```
+=== Return Model link used in table to access form === 
+```
+class Tag(models.Model):
+     tag = models.CharField(max_length=100)
+     def __str__(self):
+        return self.tag
+```
+=== Returning Collected Record for one Column (Many to Many Field) ===
+```
+class Post(models.Model):
+     category = models.ManyToManyField(Category,blank=True)
+     def category_list(self):
+        categories = self.category.all()
+        return ",\n".join([p.category for p in categories])
+```
