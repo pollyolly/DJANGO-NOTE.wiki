@@ -1,0 +1,56 @@
+=== Filter Order By===
+Decending (-)
+```
+ Comment.objects.filter(post=pk).order_by('-created') #with (-) "-created"
+```
+Ascending
+```
+Comment.objects.filter(post=pk).order_by('created') #without (-) "created"
+```
+Filter  
+```
+Post.objects.get(id=pk)
+```
+=== Query Prefetch (optimizing query)===
+```
+Post.objects.prefetch_related('tag').all() 
+context = {
+        'posts':posts,
+    }
+return render(request, 'base/home.html', context)
+
+
+#query the table Tag Many to Many field from Post Model
+#cache and query; note if filter() is added, cache will not work
+#prefetch result will cache and reduce the query
+```
+base/templates/base/home.html
+```
+{% for post in posts %}
+        <div class="col">
+          <div class="card shadow-sm">
+                  <img width="100%" height="225" src="{{MEDIA_URL}}{{post.thumbnail}}">
+            <div class="card-body">
+                    <p class="card-text">{{post.title}}</p>
+                    <p class='text-warning'>
+                    {{ post.tag.all|join:", " }}
+                    </p>
+                    <p class="card-text">
+                    {% autoescape off %}
+                    {{post.post | truncatechars:150 }}
+                    {% endautoescape %}
+                    </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                  <a type="button" class="btn btn-sm btn-outline-secondary" href="{% url 'postname' post.id %}">View</a>
+                  {% if user_auth %}
+                  <a type="button" class="btn btn-sm btn-outline-secondary" href="{% url 'editpost' post.id %}">Edit</a>
+                  {% endif %}
+                </div>
+                <small class="text-muted">{{post.updated|date:'Y M d'}}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+{% endfor %}
+```
