@@ -1,3 +1,8 @@
+=== Basic Requirement for Free Heroku Django Project ===
+<pre>
+whitenoise
+sqlite database
+</pre>
 === Setup Heroku Account ===
 <pre>
 1. Setup Heroku Account
