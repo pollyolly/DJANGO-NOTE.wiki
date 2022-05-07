@@ -1,0 +1,16 @@
+=== Setup Heroku Account ===
+<pre>
+1. Setup Heroku Account
+2. Create Heroku App. https://dashboard.heroku.com/apps
+3. Add Deploy
+4. Install Heroku CLI
+5. Login to Heroku CLI in Windows. 
+     a. cmd: heroku login
+     b. create directory
+     c. cmd: git init
+     d. cmd: heroku git:remote -a personalalbum-blog
+6. Push code changes.
+     a. cmd: git add .
+     b. cmd: git commit -am "make it better"
+     c. cmd: git push heroku master
+</pre>
