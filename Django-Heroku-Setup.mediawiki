@@ -14,3 +14,13 @@
      b. cmd: git commit -am "make it better"
      c. cmd: git push heroku master
 </pre>
+=== Setup Django Project for Heroku Deployoment ===
+<pre>
+1. Populate Djang poroject requirements.txt
+   a. $pipenv run pip freeze requirements.txt
+2. Populate Django project runtime.txt
+   a. Check supported runtime in Heroku. https://devcenter.heroku.com/articles/python-support#supported-runtimes
+   b. Check local runtime $python --version
+   c. vi runtime.txt then add python-3.8.13 matched to Heroku supported runtime
+3. 
+</pre>
