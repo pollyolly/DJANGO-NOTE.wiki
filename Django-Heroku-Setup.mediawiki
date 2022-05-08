@@ -1,7 +1,12 @@
 === Basic Requirement for Free Heroku Django Project ===
 <pre>
-whitenoise
-sqlite database
+Heroku
+Procfile - to setup gunicorn in heroku
+requirements.txt - to install all dependencies in heroku
+runtime.txt - setup python version to use in Heroku 
+Django Modules
+whitenoise - to resolve static files 
+sqlite database - to run locally the database
 </pre>
 === Setup Heroku Account ===
 <pre>
