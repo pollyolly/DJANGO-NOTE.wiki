@@ -21,11 +21,14 @@ sqlite database
 </pre>
 === Setup Django Project for Heroku Deployoment ===
 <pre>
-1. Populate Djang poroject requirements.txt
+1. Create requirements.txt and runtime.txt in the Root folder (e.g djangoblog/djangoblog/runtime.txt)
+2. Delete Pipefile and Pipefile.lock (We can use this like requirements.txt but we will not use thi)
+2. Populate Djang project requirements.txt
    a. $pipenv run pip freeze requirements.txt
-2. Populate Django project runtime.txt
+3. Populate Django project runtime.txt
    a. Check supported runtime in Heroku. https://devcenter.heroku.com/articles/python-support#supported-runtimes
    b. Check local runtime $python --version
    c. vi runtime.txt then add python-3.8.13 matched to Heroku supported runtime
+      Note: 
 3. 
 </pre>
