@@ -31,5 +31,6 @@ sqlite database
    c. vi runtime.txt then add python-3.8.13 matched to Heroku supported runtime
       Example: Your local using python-3.8.2. 
                Heroku will automatically convert your python codes to support the version in runtime.txt i.e "python-3.8.13".
-3. 
+3. Create Procfile 
+   vi Procfile then add web: gunicorn djangoblog.wsgi --log-file -
 </pre>
