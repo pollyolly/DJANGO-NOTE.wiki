@@ -39,3 +39,8 @@ sqlite database - to run locally the database
 3. Create Procfile 
    vi Procfile then add web: gunicorn djangoblog.wsgi --log-file -
 </pre>
+### Troubleshoot ###
+<pre>
+1. Collectstatic issue in heroku using whitenoise
+   Remove/comment: STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+</pre>
