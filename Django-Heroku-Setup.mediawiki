@@ -45,4 +45,6 @@ sqlite database - to run locally the database
 <pre>
 1. Collectstatic issue in heroku using whitenoise
    Remove/comment: STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+2. CSRF verification failed; Unable to trust Origin in Django Admin
+    CSRF_TRUSTED_ORIGINS = ['https://personalalbum-blog.herokuapp.com','http://personalalbum-blog.herokuapp.com']
 </pre>
