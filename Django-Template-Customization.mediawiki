@@ -1,17 +1,17 @@
 === Structure Template Django ===
 Main Folder
-<pre>
+```vim
 djangoblog/templates/main.html
 djangoblog/templates/navbar.html
 djangoblog/templates/footer.html
-</pre>
+```
 App Folder
-<pre>
+```vim
 djangoblog/blogpost/templates/blogpost.html
-</pre>
+```
 === Template Tags ===
 djangoblog/templates/main.html
-<pre>
+```html
 <head>
 {% load static %}
 <link href="{% static 'bootstrap.min.css' %}" rel="stylesheet">
@@ -29,9 +29,9 @@ djangoblog/templates/main.html
 <script src="{% static 'bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>
-</pre>
+```
 djangoblog/blogpost/templates/blogpost.html
-<pre>
+```html
 {% extends 'main.html' %}
 
 {% block content %}
@@ -64,10 +64,10 @@ djangoblog/blogpost/templates/blogpost.html
     </div>
 </div>
 {% endblock content %}
-</pre>
+```
 === Load Static Files in Template ===
 main.html
-<pre>
+```html
 <html>
 {% load static %}
      <link href="{% static 'bootstrap.min.css' %}" rel="stylesheet">
@@ -75,9 +75,9 @@ main.html
      <script src="{% static 'bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>
-</pre>
+```
 setting.py
-<pre>
+```python
 INSTALLED_APPS = [
     'django.contrib.staticfiles'
 ]
@@ -87,16 +87,16 @@ STATICFILES_DIRS = [
                                                           #this will automatically map the directory listed here
 ]
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles") #Where to collect/copy the static files "$python manage.py collectstatic"
-</pre>
+```
 Create staticfiles folder
-<pre>
+```vim
 $cd djangoblog
 $mkdir staticflies
 $python manage.py collectstatic
-</pre>
+```
 === Access Media Files ===
 djangoblog/settings.py
-<pre>
+```python
 MEDIA_URL = '/uploaded_files/'
 MEDIA_ROOT = os.path.join(BASE_DIR, "")
 
@@ -109,13 +109,13 @@ TEMPLATES = [
         },
     },
 ]
-</pre>
+```
 Templating
-<pre>
+```python
 <img width="100%" height="225" src="{{ MEDIA_URL }}{{post.thumbnail }}">
-</pre>
+```
 djangoblog/djangoblog/urls.py
-<pre>
+```python
 from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
@@ -123,4 +123,4 @@ urlpatterns = [
 ]
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-</pre>
+```
