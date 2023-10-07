@@ -4,32 +4,32 @@ https://docs.djangoproject.com/en/4.0/topics/db/queries/
 ```
 === Filtering ===
 Limit 5
-```
+```python
 Entry.objects.all()[:5]
 ```
 Offset 5 Limit 5
-```
+```python
 Entry.objects.all()[5:10]
 ```
 Single Object
-```
+```python
 Entry.objects.order_by('headline')[0]
 ```
 === Filter Order By===
 Decending (-)
-```
+```python
  Comment.objects.filter(post=pk).order_by('-created') #with (-) "-created"
 ```
 Ascending
-```
+```python
 Comment.objects.filter(post=pk).order_by('created') #without (-) "created"
 ```
 Filter  
-```
+```python
 Post.objects.get(id=pk)
 ```
 === Query Prefetch (optimizing query)===
-```
+```python
 Post.objects.prefetch_related('tag').all() 
 context = {
         'posts':posts,
@@ -42,7 +42,7 @@ return render(request, 'base/home.html', context)
 #prefetch result will cache and reduce the query
 ```
 base/templates/base/home.html
-```
+```python
 {% for post in posts %}
         <div class="col">
           <div class="card shadow-sm">
