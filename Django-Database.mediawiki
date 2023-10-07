@@ -1,17 +1,17 @@
 === MYSQL Driver ===
 Install pymysql
-<pre>
+```vim
 $pip install pymysql
-</pre>
+```
 === Main Application ===
-<pre>
-djangoblog/djangoblog/__init__.py
+```python
+#djangoblog/djangoblog/__init__.py
 
 import pymysql
 pymysql.install_as_MySQLdb()
-</pre>
+```
 settings.py
-<pre>
+```python
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -22,4 +22,4 @@ DATABASES = {
         'PORT': '3306'
     }
 }
-</pre>
+```
