@@ -1,5 +1,5 @@
 === Basic Requirement for Free Heroku Django Project ===
-<pre>
+```vim
 Heroku
 Procfile - to setup gunicorn in heroku
 requirements.txt - to install all dependencies in heroku
@@ -7,9 +7,9 @@ runtime.txt - setup python version to use in Heroku
 Django Modules
 whitenoise - to resolve static files 
 sqlite database - to run locally the database
-</pre>
+```
 === Setup Heroku Account ===
-<pre>
+```vim
 1. Setup Heroku Account
 2. Create Heroku App. https://dashboard.heroku.com/apps
 3. Add Deploy
@@ -23,9 +23,9 @@ sqlite database - to run locally the database
      a. cmd: git add .
      b. cmd: git commit -am "make it better"
      c. cmd: git push heroku master
-</pre>
+```
 === Setup Django Project for Heroku Deployoment ===
-<pre>
+```vim
 1. Create requirements.txt and runtime.txt in the Root folder (e.g djangoblog/djangoblog/runtime.txt)
 2. Delete Pipefile and Pipefile.lock (We can use this like requirements.txt but we will not use this)
 2. Populate Djang project requirements.txt
@@ -40,11 +40,11 @@ sqlite database - to run locally the database
    vi Procfile then add web: 
                    web: daphne --bind 0.0.0.0 -p $PORT djangoblog.asgi:application
                    worker: python manage.py runworker
-</pre>
+```
 === Troubleshoot ===
-<pre>
+```vim
 1. Collectstatic issue in heroku using whitenoise
    Remove/comment: STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 2. CSRF verification failed; Unable to trust Origin in Django Admin
     Add Settings.py:CSRF_TRUSTED_ORIGINS = ['https://personalalbum-blog.herokuapp.com','http://personalalbum-blog.herokuapp.com']
-</pre>
+```
