@@ -1,6 +1,6 @@
 === Channels ===
 djangoblog/djangoblog/settings.py
-```
+```python
 INSTALLED_APPS = ['channels']
 ASGI_APPLICATION = 'djangoblog.asgi.application' #support asynchronous for websocket etc
 WSGI_APPLICATION = 'djangoblog.wsgi.application'
@@ -11,7 +11,7 @@ CHANNEL_LAYERS = {
 }
 ```
 djangoblog/djangoblog/asgi.py
-```
+```python
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
