@@ -1,6 +1,6 @@
 === Context Processor ===
 djangoblog/settings.py
-```
+```python
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -17,7 +17,7 @@ TEMPLATES = [
 ]
 ```
 djangoblog/setting/context_processors.py
-```
+```python
 from .models import Setting, SocialMedia
 
 def site_setting(request):
