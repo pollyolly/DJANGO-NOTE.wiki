@@ -42,7 +42,7 @@ return render(request, 'base/home.html', context)
 #prefetch result will cache and reduce the query
 ```
 base/templates/base/home.html
-```python
+```html
 {% for post in posts %}
         <div class="col">
           <div class="card shadow-sm">
