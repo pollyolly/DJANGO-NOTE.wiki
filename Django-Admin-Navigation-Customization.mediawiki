@@ -1,14 +1,14 @@
 ===Renaming Admin Model Navigations===
 model.py
-<pre>
+```python
 class Category(models.Model):
     class Meta:
         verbose_name = 'New Name'
         verbose_name_plural = 'New Names'
-</pre>
+```
 ===Renaming Admin Application Navigations===
 setting/app.py
-<pre>
+```python
 from django.apps import AppConfig
 
 class SettingConfig(AppConfig):
@@ -22,19 +22,19 @@ class AuthConfig(AppConfig):
    verbose_name = '  User Settings'
 
 
-</pre>
+```
 djangoblog/setting.py
-<pre>
+```python
 INSTALLED_APPS = [
     'setting.apps.AuthConfig', #Calling the AuthConfig Class in the setting.py
     'setting.apps.SettingConfig', #You will also need to call other classes in this format inside app.py of an App to avoid errors
 ]
-</pre>
+```
 ===Ordering Admin Model Navigation===
 model.py
-<pre>
+```python
 class Category(models.Model):
     class Meta:
         verbose_name = ' New Name' #Adding a space to the left to reorder
         verbose_name_plural = 'New Names'
-</pre>
+```
